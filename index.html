@@ -12292,15 +12292,18 @@ dragHandle.addEventListener('pointermove', (event) => {
         const middle = rect.top + rect.height / 2;
 
         if (event.clientY < middle) {
-            editor.insertBefore(heroSection.section, other);
-            break;
+            other.parentElement.insertBefore(
+    heroSection.section,
+    other
+);
+break;
         }
 
         if (other === otherSections[otherSections.length - 1]) {
-            editor.insertBefore(
-                heroSection.section,
-                other.nextSibling
-            );
+            other.parentElement.insertBefore(
+    heroSection.section,
+    other.nextSibling
+);
         }
     }
 });
