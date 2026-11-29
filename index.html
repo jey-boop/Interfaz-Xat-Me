@@ -12254,6 +12254,76 @@ editor.appendChild(logos.section);
                     'text-white'
                 );
 
+				// REORDENAR HÉROES MEDIANTE ARRASTRE
+heroSection.section.dataset.mlbbHeroSection = 'true';
+heroSection.section.__heroData = hero;
+
+const dragHandle = document.createElement('span');
+dragHandle.textContent = '⠿';
+dragHandle.title = 'Arrastrar para cambiar el orden';
+dragHandle.className =
+    'inline-flex items-center justify-center mr-2 text-zinc-500 hover:text-white cursor-grab active:cursor-grabbing text-lg select-none';
+dragHandle.style.touchAction = 'none';
+
+heroSection.heading.prepend(dragHandle);
+
+let isDraggingHero = false;
+
+dragHandle.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    isDraggingHero = true;
+    dragHandle.setPointerCapture(event.pointerId);
+    heroSection.section.style.opacity = '0.45';
+});
+
+dragHandle.addEventListener('pointermove', (event) => {
+    if (!isDraggingHero) return;
+
+    event.preventDefault();
+
+    const otherSections = Array.from(
+        editor.querySelectorAll('[data-mlbb-hero-section="true"]')
+    ).filter(section => section !== heroSection.section);
+
+    for (const other of otherSections) {
+        const rect = other.getBoundingClientRect();
+        const middle = rect.top + rect.height / 2;
+
+        if (event.clientY < middle) {
+            editor.insertBefore(heroSection.section, other);
+            break;
+        }
+
+        if (other === otherSections[otherSections.length - 1]) {
+            editor.insertBefore(
+                heroSection.section,
+                other.nextSibling
+            );
+        }
+    }
+});
+
+function finishHeroReorder() {
+    if (!isDraggingHero) return;
+
+    isDraggingHero = false;
+    heroSection.section.style.opacity = '';
+
+    const reorderedHeroes = Array.from(
+        editor.querySelectorAll('[data-mlbb-hero-section="true"]')
+    ).map(section => section.__heroData);
+
+    heroesData.splice(0, heroesData.length, ...reorderedHeroes);
+
+    renderEditor();
+    notifyCard();
+}
+
+dragHandle.addEventListener('pointerup', finishHeroReorder);
+dragHandle.addEventListener('pointercancel', finishHeroReorder);
+
                                 // Fondo
                 createField(
                     heroSection.content,
