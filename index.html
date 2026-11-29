@@ -12282,7 +12282,7 @@ dragHandle.addEventListener('pointerdown', (event) => {
     heroSection.section.style.opacity = '0.45';
 });
 
-dragHandle.addEventListener('pointermove', (event) => {
+editor.addEventListener('pointermove', (event) => {
     if (!isDraggingHero) return;
 
     event.preventDefault();
@@ -12328,8 +12328,8 @@ function finishHeroReorder() {
     notifyCard();
 }
 
-dragHandle.addEventListener('pointerup', finishHeroReorder);
-dragHandle.addEventListener('pointercancel', finishHeroReorder);
+editor.addEventListener('pointerup', finishHeroReorder);
+editor.addEventListener('pointercancel', finishHeroReorder);
 
                                 // Fondo
                 createField(
