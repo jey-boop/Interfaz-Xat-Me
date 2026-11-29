@@ -12274,7 +12274,11 @@ dragHandle.addEventListener('pointerdown', (event) => {
     event.stopPropagation();
 
     isDraggingHero = true;
+    try {
     dragHandle.setPointerCapture(event.pointerId);
+} catch (error) {
+    console.warn('No se pudo capturar el puntero:', error);
+}
     heroSection.section.style.opacity = '0.45';
 });
 
