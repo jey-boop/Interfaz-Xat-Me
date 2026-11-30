@@ -7170,8 +7170,8 @@ renderPortfolioPhotosEditor = function() {
                     <div class="flex items-center justify-between text-[9px] text-zinc-400 font-semibold">
                         <span>Pieza #${pIdx + 1}</span>
                     </div>
-                    <input type="text" oninput="actualizarPiezaPortafolio('${tipo}', ${pIdx}, 'title', this.value)" value="${photo.title || ''}" placeholder="Título pieza #${pIdx + 1}" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-white text-[10px]">
-                    <input type="text" oninput="actualizarPiezaPortafolio('${tipo}', ${pIdx}, 'url', this.value)" value="${rawUrl}" placeholder="URL Imagen #${pIdx + 1}" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-white text-[10px]">
+                    <input type="text" oninput="actualizarPiezaPortafolio('${categoriaEditorActiva}', '${tipo}', ${pIdx}, 'title', this.value)" value="${photo.title || ''}" placeholder="Título pieza #${pIdx + 1}" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-white text-[10px]">
+                    <input type="text" oninput="actualizarPiezaPortafolio('${categoriaEditorActiva}', '${tipo}', ${pIdx}, 'bg', this.value)" value="${rawUrl}" placeholder="URL Imagen #${pIdx + 1}" class="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-white text-[10px]">
                 </div>`;
             }).join('')}
         </div>
