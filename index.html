@@ -7196,24 +7196,33 @@ function cambiarPestanaEditorPortafolio(catKey) {
     renderModule();
 }
 
-function actualizarPiezaPortafolio(tipo, index, campo, valor) {
-    const hojaActiva = (typeof obtenerHojaActivaData === 'function') ? obtenerHojaActivaData() : portfolioData;
-    const catData = hojaActiva[categoriaEditorActiva];
+
+function actualizarPiezaPortafolio(categoria, tipo, index, campo, valor) {
+    const hojaActiva = obtenerHojaActivaData();
+    const catData = hojaActiva?.[categoria];
+
     if (!catData || !catData[tipo] || !catData[tipo][index]) return;
 
     if (campo === 'title') {
         catData[tipo][index].title = valor;
-    } else {
-        const val = valor.trim();
-        catData[tipo][index].bg = val ? (val.startsWith('linear-gradient') ? val : `url('${val}') center/cover no-repeat`) : 'linear-gradient(to top right, #18181b, #09090b)';
+    } else if (campo === 'bg') {
+        const val = String(valor || '').trim();
+        catData[tipo][index].bg = val
+            ? (val.startsWith('linear-gradient')
+                ? val
+                : `url('${val}') center/cover no-repeat`)
+            : 'linear-gradient(to top right, #18181b, #09090b)';
     }
 
-    // Sincronizar también con portfolioData base si estamos en Hoja #2
-    if (currentLeftModuleIndex <= 1 && portfolioData[categoriaEditorActiva]) {
-        portfolioData[categoriaEditorActiva][tipo][index] = JSON.parse(JSON.stringify(catData[tipo][index]));
+    // Sincronizar Hoja #2 con los datos base
+    if (currentLeftModuleIndex <= 1 && portfolioData[categoria]) {
+        portfolioData[categoria][tipo][index] =
+            JSON.parse(JSON.stringify(catData[tipo][index]));
     }
+
     renderModule();
 }
+
 // ==========================================
 // CONTADOR GLOBAL DE VISITAS DIARIAS ÚNICAS (SIN REPETICIÓN)
 // ==========================================
