@@ -1783,7 +1783,7 @@ body.mlbb-edit-mode #right-fixed-module .mlbb-inline-edit {
 
 <!-- FOOTERS COPYRIGHT -->
 <div class="fixed bottom-3 left-[calc(45%-547px)] text-[11px] text-zinc-500 font-medium tracking-wide hidden xl:flex items-center pointer-events-none z-20">
-    © 2026 By Sida
+    © 2026 By EDÉN
 </div>
 <div class="fixed bottom-3 left-[calc(45%-547px+320px)] -translate-x-full text-[11px] text-zinc-500 font-medium tracking-wide hidden xl:block pointer-events-none z-20">
     All rights reserved
@@ -7919,7 +7919,7 @@ function crearAntesalaAnalog() {
     || '';
     const btnTexto = document.getElementById('edit-antesala-btn')?.value.trim() || guardado.antesalaBtn || 'ENTRAR';
     const logoUrl = 'https://xatimg.com/image/EJ6TH6Cd8Rnv.png';
-    const creditosTexto = '© 2026 by Sida All rights reserved';
+    const creditosTexto = '© 2026 by EDÉN All rights reserved';
 
 
     const antesala = document.createElement('div');
@@ -10046,7 +10046,7 @@ if (filaHeader && filaHeader !== card && filaHeader.children.length === 0) {
             const t = (nodo.nodeValue || '').trim().toLowerCase();
             const el = nodo.parentElement;
             if (!el || el.closest('#config-drawer') || el.closest('#left-fixed-module')) continue;
-            if (t.includes('©') || t.includes('reserved') || t.includes('by sida')) {
+            if (t.includes('©') || t.includes('reserved') || t.includes('by EDÉN')) {
                 el.setAttribute('data-credito-glow', 'true');
             }
         }
